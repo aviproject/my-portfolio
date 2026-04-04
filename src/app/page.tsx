@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { Global3DBackground } from "@/components/canvas/global-3d-background";
 import { Navbar } from "@/components/sections/navbar";
 import { HeroSection } from "@/components/sections/hero";
 import { AboutSection } from "@/components/sections/about";
@@ -27,6 +28,7 @@ export default function Home() {
 
   return (
     <>
+      <Global3DBackground />
       <Navbar />
       <main className="flex-1">
         <HeroSection />

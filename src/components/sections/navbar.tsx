@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 const NAV_ITEMS = [
   { label: "About", href: "#about" },
@@ -57,21 +58,20 @@ export function Navbar() {
       initial={{ y: -100, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled
           ? "bg-background/80 backdrop-blur-xl border-b border-border/50 shadow-lg shadow-black/5"
           : "bg-transparent"
-      }`}
+        }`}
     >
       <nav className="mx-auto max-w-6xl flex items-center justify-between px-6 py-4">
         {/* Logo / Name */}
-        <a
+        {/* <a
           href="#hero"
           onClick={(e) => scrollToSection(e, "#hero")}
           className="text-lg font-bold tracking-tight text-foreground hover:text-primary transition-colors"
         >
           <span className="text-primary">A</span>vaneesh
-        </a>
+        </a> */}
 
         {/* Desktop Nav */}
         <ul className="hidden md:flex items-center gap-1">
@@ -80,11 +80,10 @@ export function Navbar() {
               <a
                 href={item.href}
                 onClick={(e) => scrollToSection(e, item.href)}
-                className={`relative px-3 py-2 text-sm font-medium transition-colors rounded-lg ${
-                  activeSection === item.href.replace("#", "")
+                className={`relative px-3 py-2 text-sm font-medium transition-colors rounded-lg ${activeSection === item.href.replace("#", "")
                     ? "text-primary"
                     : "text-muted-foreground hover:text-foreground"
-                }`}
+                  }`}
               >
                 {item.label}
                 {activeSection === item.href.replace("#", "") && (
@@ -99,8 +98,9 @@ export function Navbar() {
           ))}
         </ul>
 
-        {/* CTA */}
-        <div className="hidden md:block">
+        {/* CTA + Theme Toggle */}
+        <div className="hidden md:flex items-center gap-2">
+          <ThemeToggle />
           <Button
             variant="default"
             size="sm"
@@ -119,16 +119,18 @@ export function Navbar() {
           </Button>
         </div>
 
-        {/* Mobile Menu Toggle */}
-        <Button
-          variant="ghost"
-          size="icon"
-          className="md:hidden"
-          onClick={() => setMobileOpen(!mobileOpen)}
-          aria-label="Toggle menu"
-        >
-          {mobileOpen ? <X className="size-5" /> : <Menu className="size-5" />}
-        </Button>
+        {/* Mobile: Theme Toggle + Menu Toggle */}
+        <div className="flex md:hidden items-center gap-1">
+          <ThemeToggle />
+          <Button
+            variant="ghost"
+            size="icon"
+            onClick={() => setMobileOpen(!mobileOpen)}
+            aria-label="Toggle menu"
+          >
+            {mobileOpen ? <X className="size-5" /> : <Menu className="size-5" />}
+          </Button>
+        </div>
       </nav>
 
       {/* Mobile Menu */}
@@ -147,11 +149,10 @@ export function Navbar() {
                   <a
                     href={item.href}
                     onClick={(e) => scrollToSection(e, item.href)}
-                    className={`block px-3 py-2.5 text-sm font-medium rounded-lg transition-colors ${
-                      activeSection === item.href.replace("#", "")
+                    className={`block px-3 py-2.5 text-sm font-medium rounded-lg transition-colors ${activeSection === item.href.replace("#", "")
                         ? "text-primary bg-primary/10"
                         : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
-                    }`}
+                      }`}
                   >
                     {item.label}
                   </a>

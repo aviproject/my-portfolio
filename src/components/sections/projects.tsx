@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { SectionWrapper, AnimatedElement } from "@/components/animations";
+import { SectionWrapper, AnimatedElement, hoverCard, hoverButton } from "@/components/animations";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
@@ -83,22 +83,23 @@ function ProjectCard({
   return (
     <AnimatedElement delay={0.15 * (index + 1)}>
       <motion.div
-        whileHover={{ y: -4, transition: { duration: 0.2 } }}
-        className="group relative rounded-2xl bg-card border border-border/50 hover:border-primary/30 overflow-hidden transition-colors h-full flex flex-col"
+        variants={hoverCard}
+        whileHover="hover"
+        className="group relative rounded-2xl bg-card/70 backdrop-blur-md border border-border/70 hover:border-primary/40 overflow-hidden transition-colors h-full flex flex-col"
       >
         {/* Top gradient accent bar */}
         <div
-          className={`h-1 w-full bg-gradient-to-r ${project.accent}`}
+          className={`h-1.5 w-full bg-gradient-to-r ${project.accent}`}
         />
 
-        <div className="p-6 flex-1 flex flex-col">
+        <div className="p-6 flex-1 flex flex-col bg-gradient-to-b from-card to-secondary/10">
           {/* Header */}
           <div className="flex items-start gap-3 mb-4">
-            <div className="p-2.5 rounded-xl bg-primary/10 text-primary shrink-0 mt-0.5">
+            <div className="p-2.5 rounded-xl bg-primary/10 text-primary shrink-0 mt-0.5 shadow-sm">
               <Layers className="size-5" />
             </div>
             <div>
-              <h3 className="text-lg font-semibold leading-snug mb-1">
+              <h3 className="text-lg font-semibold leading-snug mb-1 text-foreground">
                 {project.title}
               </h3>
               <p className="text-sm text-muted-foreground leading-relaxed">
@@ -138,7 +139,7 @@ function ProjectCard({
               <Badge
                 key={tech}
                 variant="secondary"
-                className="rounded-md text-[11px] font-medium px-2 py-0.5 bg-secondary/70 text-muted-foreground"
+                className="rounded-md text-[11px] font-medium px-2 py-0.5 bg-background shadow-xs border-border/50 text-muted-foreground"
               >
                 {tech}
               </Badge>
@@ -147,30 +148,34 @@ function ProjectCard({
 
           {/* Actions */}
           <div className="flex items-center gap-3 mt-4 pt-4 border-t border-border/40">
-            <Button
-              variant="ghost"
-              size="sm"
-              className="text-xs gap-1.5 text-muted-foreground hover:text-primary"
-              onClick={() => setExpanded(!expanded)}
-            >
-              {expanded ? (
-                <>
-                  Show Less <ChevronUp className="size-3.5" />
-                </>
-              ) : (
-                <>
-                  View Details <ChevronDown className="size-3.5" />
-                </>
-              )}
-            </Button>
-            <Button
-              variant="ghost"
-              size="sm"
-              className="text-xs gap-1.5 text-muted-foreground hover:text-primary ml-auto"
-            >
-              <ExternalLink className="size-3.5" />
-              Demo
-            </Button>
+            <motion.div variants={hoverButton} whileHover="hover" whileTap="tap">
+              <Button
+                variant="ghost"
+                size="sm"
+                className="text-xs gap-1.5 text-muted-foreground hover:text-primary bg-secondary/30"
+                onClick={() => setExpanded(!expanded)}
+              >
+                {expanded ? (
+                  <>
+                    Show Less <ChevronUp className="size-3.5" />
+                  </>
+                ) : (
+                  <>
+                    View Details <ChevronDown className="size-3.5" />
+                  </>
+                )}
+              </Button>
+            </motion.div>
+            <motion.div variants={hoverButton} whileHover="hover" whileTap="tap" className="ml-auto">
+              <Button
+                variant="ghost"
+                size="sm"
+                className="text-xs gap-1.5 text-muted-foreground hover:text-primary bg-secondary/30"
+              >
+                <ExternalLink className="size-3.5" />
+                Demo
+              </Button>
+            </motion.div>
           </div>
         </div>
       </motion.div>
@@ -183,16 +188,17 @@ export function ProjectsSection() {
     <SectionWrapper id="projects">
       <div className="mx-auto max-w-6xl px-6">
         <AnimatedElement>
-          <p className="text-sm font-semibold uppercase tracking-widest text-primary mb-3">
-            Projects
-          </p>
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight mb-6">
-            Featured Work
-          </h2>
-        </AnimatedElement>
-
-        <AnimatedElement delay={0.1}>
-          <Separator className="mb-12 bg-border/50" />
+          <div className="flex flex-col items-start relative pl-6 border-l-2 border-primary/20 hover:border-primary transition-colors duration-500 mb-12">
+            <p className="text-sm font-semibold uppercase tracking-widest text-primary mb-2">
+              Chapter III
+            </p>
+            <h2 className="text-4xl sm:text-5xl font-extrabold tracking-tight mb-5">
+              The Craft
+            </h2>
+            <p className="text-lg sm:text-xl text-muted-foreground/90 font-serif italic max-w-2xl leading-relaxed">
+              "Theory is empty until applied. These are the systems, solutions, and platforms I've engineered to impact the real world."
+            </p>
+          </div>
         </AnimatedElement>
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">

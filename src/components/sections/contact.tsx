@@ -1,6 +1,6 @@
 "use client";
 
-import { SectionWrapper, AnimatedElement } from "@/components/animations";
+import { SectionWrapper, AnimatedElement, hoverCard, hoverButton } from "@/components/animations";
 import { Separator } from "@/components/ui/separator";
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
@@ -36,20 +36,17 @@ export function ContactSection() {
     <SectionWrapper id="contact">
       <div className="mx-auto max-w-4xl px-6">
         <AnimatedElement>
-          <p className="text-sm font-semibold uppercase tracking-widest text-primary mb-3">
-            Contact
-          </p>
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight mb-4">
-            Let&apos;s Work Together
-          </h2>
-          <p className="text-base text-muted-foreground max-w-lg mb-6">
-            I&apos;m always open to discussing new projects, opportunities, or
-            just having a conversation about technology.
-          </p>
-        </AnimatedElement>
-
-        <AnimatedElement delay={0.1}>
-          <Separator className="mb-12 bg-border/50" />
+          <div className="flex flex-col items-start relative pl-6 border-l-2 border-primary/20 hover:border-primary transition-colors duration-500 mb-12">
+            <p className="text-sm font-semibold uppercase tracking-widest text-primary mb-2">
+              Epilogue
+            </p>
+            <h2 className="text-4xl sm:text-5xl font-extrabold tracking-tight mb-5">
+              Next Horizons
+            </h2>
+            <p className="text-lg sm:text-xl text-muted-foreground/90 font-serif italic max-w-2xl leading-relaxed">
+              "A story is only as good as its next chapter. I'm always open to discussing new engineering challenges, opportunities, and the future of technology."
+            </p>
+          </div>
         </AnimatedElement>
 
         <div className="grid sm:grid-cols-3 gap-5">
@@ -59,8 +56,9 @@ export function ContactSection() {
                 href={link.href}
                 target={link.label !== "Email" ? "_blank" : undefined}
                 rel={link.label !== "Email" ? "noopener noreferrer" : undefined}
-                whileHover={{ y: -4, transition: { duration: 0.2 } }}
-                className="group block p-6 rounded-2xl bg-card border border-border/50 hover:border-primary/30 transition-colors"
+                variants={hoverCard}
+                whileHover="hover"
+                className="group block p-6 rounded-2xl bg-card/70 backdrop-blur-md border border-border/70 hover:border-primary/40 transition-colors shadow-sm"
               >
                 <div className="flex items-center justify-between mb-4">
                   <div className="p-2.5 rounded-xl bg-primary/10 text-primary group-hover:bg-primary/15 transition-colors">
@@ -88,16 +86,18 @@ export function ContactSection() {
                 Whether it&apos;s a SaaS platform, automation tool, or a complex
                 web application — I&apos;d love to hear about it.
               </p>
-              <Button
-                size="lg"
-                className="bg-primary text-primary-foreground hover:bg-primary/90 rounded-xl px-8 h-11 text-sm font-semibold"
-                onClick={() =>
-                  window.open("mailto:avaneesh@example.com", "_blank")
-                }
-              >
-                <Mail className="size-4 mr-2" />
-                Send Me a Message
-              </Button>
+              <motion.div variants={hoverButton} whileHover="hover" whileTap="tap" className="inline-block">
+                <Button
+                  size="lg"
+                  className="bg-primary hover:bg-primary/90 text-white rounded-xl px-8 h-11 text-sm font-semibold shadow-sm"
+                  onClick={() =>
+                    window.open("mailto:avaneesh@example.com", "_blank")
+                  }
+                >
+                  <Mail className="size-4 mr-2" />
+                  Send Me a Message
+                </Button>
+              </motion.div>
             </div>
           </div>
         </AnimatedElement>

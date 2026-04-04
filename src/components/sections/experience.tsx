@@ -63,16 +63,17 @@ export function ExperienceSection() {
     <SectionWrapper id="experience">
       <div className="mx-auto max-w-4xl px-6">
         <AnimatedElement>
-          <p className="text-sm font-semibold uppercase tracking-widest text-primary mb-3">
-            Experience
-          </p>
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight mb-6">
-            Career Journey
-          </h2>
-        </AnimatedElement>
-
-        <AnimatedElement delay={0.1}>
-          <Separator className="mb-12 bg-border/50" />
+          <div className="flex flex-col items-start relative pl-6 border-l-2 border-primary/20 hover:border-primary transition-colors duration-500 mb-12">
+            <p className="text-sm font-semibold uppercase tracking-widest text-primary mb-2">
+              Chapter IV
+            </p>
+            <h2 className="text-4xl sm:text-5xl font-extrabold tracking-tight mb-5">
+              The Odyssey
+            </h2>
+            <p className="text-lg sm:text-xl text-muted-foreground/90 font-serif italic max-w-2xl leading-relaxed">
+              "Every great system is the culmination of countless battles won and lessons learned. This is my professional expedition."
+            </p>
+          </div>
         </AnimatedElement>
 
         {/* Timeline */}
@@ -93,7 +94,7 @@ export function ExperienceSection() {
                       className={`relative z-10 flex items-center justify-center w-[48px] h-[48px] rounded-xl border transition-colors ${
                         exp.current
                           ? "bg-primary/15 border-primary/40 text-primary"
-                          : "bg-card border-border/50 text-muted-foreground group-hover:border-primary/30 group-hover:text-primary"
+                          : "bg-card/70 backdrop-blur-md border-border/50 text-muted-foreground group-hover:border-primary/30 group-hover:text-primary"
                       }`}
                     >
                       <Briefcase className="size-5" />
@@ -105,7 +106,7 @@ export function ExperienceSection() {
                     className={`flex-1 p-6 rounded-2xl border transition-colors ${
                       exp.current
                         ? "bg-primary/5 border-primary/20"
-                        : "bg-card border-border/50 group-hover:border-primary/20"
+                        : "bg-card/70 backdrop-blur-md border-border/50 group-hover:border-primary/20"
                     }`}
                   >
                     <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">

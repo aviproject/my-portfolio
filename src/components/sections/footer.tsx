@@ -13,8 +13,7 @@ export function Footer() {
         <Separator className="mb-8 bg-border/30" />
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-sm text-muted-foreground">
-            &copy; {currentYear} Avaneesh Prajapati. Built with Next.js &
-            Tailwind CSS.
+            &copy; {currentYear} Avaneesh Prajapati
           </p>
           <div className="flex items-center gap-4">
             <a
@@ -27,7 +26,7 @@ export function Footer() {
               <GithubIcon className="size-4" />
             </a>
             <a
-              href="https://linkedin.com/in/avaneesh"
+              href="https://www.linkedin.com/in/avaneesh-prajapati-60a302158/"
               target="_blank"
               rel="noopener noreferrer"
               className="text-muted-foreground hover:text-primary transition-colors"

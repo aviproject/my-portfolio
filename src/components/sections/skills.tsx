@@ -1,6 +1,6 @@
 "use client";
 
-import { SectionWrapper, AnimatedElement } from "@/components/animations";
+import { SectionWrapper, AnimatedElement, hoverCard } from "@/components/animations";
 import { Separator } from "@/components/ui/separator";
 import { motion } from "framer-motion";
 import { Code, Server, Link2, Wrench } from "lucide-react";
@@ -164,6 +164,26 @@ const SKILL_ICONS: Record<string, React.ReactNode> = {
   "CI/CD": <CiCdIcon />,
 };
 
+const BRAND_COLORS: Record<string, string> = {
+  "React.js": "text-[#61DAFB]",
+  "Next.js": "text-foreground",
+  TypeScript: "text-[#3178C6]",
+  "Tailwind CSS": "text-[#06B6D4]",
+  "Node.js": "text-[#339933]",
+  NestJS: "text-[#E0234E]",
+  "REST APIs": "text-primary",
+  GraphQL: "text-[#E10098]",
+  "Microsoft Graph API": "text-[#0078D4]",
+  MSAL: "text-[#00A4EF]",
+  "ERP APIs": "text-[#F2C811]",
+  Hasura: "text-[#1EB4D4]",
+  Git: "text-[#F05032]",
+  Vercel: "text-foreground",
+  Jest: "text-[#C21325]",
+  Cypress: "text-[#04C38E]",
+  "CI/CD": "text-[#FC6D26]",
+};
+
 /* ── Data ─────────────────────────────────────────────────────────── */
 
 interface SkillCategory {
@@ -202,24 +222,26 @@ export function SkillsSection() {
     <SectionWrapper id="skills">
       <div className="mx-auto max-w-6xl px-6">
         <AnimatedElement>
-          <p className="text-sm font-semibold uppercase tracking-widest text-primary mb-3">
-            Skills
-          </p>
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight mb-6">
-            Technical Expertise
-          </h2>
-        </AnimatedElement>
-
-        <AnimatedElement delay={0.1}>
-          <Separator className="mb-12 bg-border/50" />
+          <div className="flex flex-col items-start relative pl-6 border-l-2 border-primary/20 hover:border-primary transition-colors duration-500 mb-12">
+            <p className="text-sm font-semibold uppercase tracking-widest text-primary mb-2">
+              Chapter II
+            </p>
+            <h2 className="text-4xl sm:text-5xl font-extrabold tracking-tight mb-5">
+              The Arsenal
+            </h2>
+            <p className="text-lg sm:text-xl text-muted-foreground/90 font-serif italic max-w-2xl leading-relaxed">
+              "Mastering tools is merely the precursor to mastering the craft. Here are the core technologies I wield daily."
+            </p>
+          </div>
         </AnimatedElement>
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {SKILL_CATEGORIES.map((category, idx) => (
             <AnimatedElement key={category.title} delay={0.1 * (idx + 1)}>
               <motion.div
-                whileHover={{ y: -4, transition: { duration: 0.2 } }}
-                className="group p-6 rounded-2xl bg-card border border-border/50 hover:border-primary/30 transition-colors h-full"
+                variants={hoverCard}
+                whileHover="hover"
+                className="group p-6 rounded-2xl bg-card/70 backdrop-blur-md border border-border/70 hover:border-primary/40 transition-colors h-full shadow-sm"
               >
                 <div className="flex items-center gap-3 mb-5">
                   <div className="p-2.5 rounded-xl bg-primary/10 text-primary group-hover:bg-primary/15 transition-colors">
@@ -232,12 +254,12 @@ export function SkillsSection() {
                   {category.skills.map((skill) => (
                     <div
                       key={skill}
-                      className="flex items-center gap-2.5 px-3 py-2 rounded-lg bg-secondary/50 hover:bg-primary/10 transition-colors group/skill cursor-default"
+                      className="flex items-center gap-2.5 px-3 py-2 rounded-lg bg-secondary/50 hover:bg-secondary/80 transition-colors group/skill cursor-default"
                     >
-                      <span className="text-muted-foreground group-hover/skill:text-primary transition-colors shrink-0">
+                      <span className={`${BRAND_COLORS[skill] || "text-primary"} hover:scale-110 transition-transform shrink-0`}>
                         {SKILL_ICONS[skill]}
                       </span>
-                      <span className="text-sm font-medium text-secondary-foreground/80 group-hover/skill:text-primary transition-colors">
+                      <span className="text-sm font-semibold text-foreground/80 group-hover/skill:text-foreground transition-colors">
                         {skill}
                       </span>
                     </div>

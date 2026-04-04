@@ -4,6 +4,7 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { ArrowDown, FileDown } from "lucide-react";
+import { hoverButton } from "@/components/animations";
 
 export function HeroSection() {
   const scrollToProjects = () => {
@@ -52,36 +53,36 @@ export function HeroSection() {
 
             {/* Name */}
             <motion.h1
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{
-                duration: 0.6,
-                delay: 0.3,
+                duration: 0.4,
+                delay: 0.2,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight mb-4"
+              className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-extrabold tracking-tighter mb-4 leading-[0.9]"
             >
               <span className="text-foreground">Avaneesh</span>
               <br />
-              <span className="text-primary">Prajapati</span>
+              <span className="text-foreground/60">Prajapati</span>
             </motion.h1>
 
             {/* Title */}
             <motion.p
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.4 }}
-              className="text-lg sm:text-xl font-medium text-primary/80 mb-6 tracking-wide uppercase"
+              transition={{ duration: 0.4, delay: 0.3 }}
+              className="text-sm sm:text-base font-semibold text-muted-foreground mb-6 tracking-[0.2em] uppercase"
             >
               Senior Software Developer
             </motion.p>
 
             {/* Tagline */}
             <motion.p
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.5 }}
-              className="text-base sm:text-lg text-muted-foreground max-w-xl mx-auto lg:mx-0 mb-10 leading-relaxed"
+              transition={{ duration: 0.4, delay: 0.4 }}
+              className="text-base sm:text-lg text-muted-foreground/80 max-w-xl mx-auto lg:mx-0 mb-10 leading-relaxed font-light"
             >
               Building scalable SaaS platforms, automation systems, and
               high-performance web applications.
@@ -89,53 +90,53 @@ export function HeroSection() {
 
             {/* CTAs */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.6 }}
+              transition={{ duration: 0.4, delay: 0.5 }}
               className="flex flex-col sm:flex-row items-center lg:items-start justify-center lg:justify-start gap-4"
             >
-              <Button
-                size="lg"
-                className="bg-primary text-primary-foreground hover:bg-primary/90 rounded-xl px-6 h-11 text-sm font-semibold gap-2"
-                onClick={scrollToProjects}
-              >
-                View Projects
-                <ArrowDown className="size-4" />
-              </Button>
-              <a href="/Resume.pdf" download="Avaneesh_Prajapati_Resume.pdf">
+              <motion.div variants={hoverButton} whileHover="hover" whileTap="tap">
                 <Button
-                  variant="outline"
                   size="lg"
-                  className="rounded-xl px-6 h-11 text-sm font-semibold gap-2 border-border/60 hover:border-primary/50 hover:text-primary"
+                  className="bg-foreground hover:bg-foreground/90 text-background rounded-xl px-8 h-12 text-sm font-semibold gap-2.5 shadow-md transition-all"
+                  onClick={scrollToProjects}
                 >
-                  <FileDown className="size-4" />
-                  Download Resume
+                  View Projects
+                  <ArrowDown className="size-4" />
                 </Button>
-              </a>
+              </motion.div>
+              <motion.div variants={hoverButton} whileHover="hover" whileTap="tap">
+                <a href="/Resume.pdf" download="Avaneesh_Prajapati_Resume.pdf">
+                  <Button
+                    variant="outline"
+                    size="lg"
+                    className="rounded-xl px-8 h-12 text-sm font-semibold gap-2.5 border-border hover:border-foreground/40 hover:text-foreground bg-background/50 backdrop-blur-sm transition-all"
+                  >
+                    <FileDown className="size-4" />
+                    Download Resume
+                  </Button>
+                </a>
+              </motion.div>
             </motion.div>
           </div>
 
           {/* Right — Profile image */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
+            initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{
-              duration: 0.7,
-              delay: 0.4,
+              duration: 0.5,
+              delay: 0.3,
               ease: [0.22, 1, 0.36, 1],
             }}
             className="order-1 lg:order-2 flex justify-center"
           >
             <div className="relative">
-              {/* Glow behind image */}
-              <div className="absolute -inset-4 bg-primary/10 rounded-full blur-2xl" />
-
-              {/* Decorative ring */}
-              <div className="absolute -inset-3 rounded-full border border-primary/20" />
-              <div className="absolute -inset-6 rounded-full border border-primary/10" />
+              {/* Clean structured outline */}
+              <div className="absolute -inset-2 rounded-full border border-border shadow-sm hidden sm:block" />
 
               {/* Image container */}
-              <div className="relative w-56 h-56 sm:w-64 sm:h-64 lg:w-72 lg:h-72 rounded-full overflow-hidden border-2 border-border/50 shadow-2xl shadow-primary/10">
+              <div className="relative w-56 h-56 sm:w-64 sm:h-64 lg:w-72 lg:h-72 rounded-full overflow-hidden border border-border shadow-lg">
                 <Image
                   src="/profile.png"
                   alt="Avaneesh Prajapati"
@@ -145,26 +146,6 @@ export function HeroSection() {
                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                 />
               </div>
-
-              {/* Floating accent dots */}
-              <motion.div
-                animate={{ y: [-4, 4, -4] }}
-                transition={{
-                  repeat: Infinity,
-                  duration: 3,
-                  ease: "easeInOut",
-                }}
-                className="absolute -top-2 -right-2 w-4 h-4 rounded-full bg-primary/40"
-              />
-              <motion.div
-                animate={{ y: [4, -4, 4] }}
-                transition={{
-                  repeat: Infinity,
-                  duration: 4,
-                  ease: "easeInOut",
-                }}
-                className="absolute -bottom-1 -left-3 w-3 h-3 rounded-full bg-primary/30"
-              />
             </div>
           </motion.div>
         </div>

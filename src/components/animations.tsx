@@ -5,11 +5,11 @@ import type { ReactNode } from "react";
 import { useSectionInView } from "@/hooks/use-scroll";
 
 const fadeInUp: Variants = {
-  hidden: { opacity: 0, y: 30 },
+  hidden: { opacity: 0, y: 15 },
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] },
+    transition: { duration: 0.4, ease: [0.22, 1, 0.36, 1] },
   },
 };
 
@@ -21,6 +21,26 @@ const staggerContainer: Variants = {
       staggerChildren: 0.1,
       delayChildren: 0.1,
     },
+  },
+};
+
+const hoverCard: Variants = {
+  hover: {
+    y: -4,
+    boxShadow: "0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01)",
+    transition: { duration: 0.2, ease: "easeOut" },
+  },
+};
+
+const hoverButton: Variants = {
+  hover: {
+    scale: 1.02,
+    y: -2,
+    transition: { duration: 0.2, ease: "easeOut" },
+  },
+  tap: {
+    scale: 0.98,
+    transition: { duration: 0.1 },
   },
 };
 
@@ -59,12 +79,12 @@ export function AnimatedElement({
   return (
     <motion.div
       variants={{
-        hidden: { opacity: 0, y: 30 },
+        hidden: { opacity: 0, y: 15 },
         visible: {
           opacity: 1,
           y: 0,
           transition: {
-            duration: 0.6,
+            duration: 0.4,
             ease: [0.22, 1, 0.36, 1],
             delay,
           },
@@ -77,4 +97,4 @@ export function AnimatedElement({
   );
 }
 
-export { fadeInUp, staggerContainer };
+export { fadeInUp, staggerContainer, hoverCard, hoverButton };

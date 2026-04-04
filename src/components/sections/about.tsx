@@ -8,35 +8,36 @@ export function AboutSection() {
     <SectionWrapper id="about">
       <div className="mx-auto max-w-4xl px-6">
         <AnimatedElement>
-          <p className="text-sm font-semibold uppercase tracking-widest text-primary mb-3">
-            About Me
-          </p>
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight mb-6">
-            Who I am
-          </h2>
-        </AnimatedElement>
-
-        <AnimatedElement delay={0.1}>
-          <Separator className="mb-8 bg-border/50" />
+          <div className="flex flex-col items-start relative pl-6 border-l-2 border-primary/20 hover:border-primary transition-colors duration-500 mb-12">
+            <p className="text-sm font-semibold uppercase tracking-widest text-primary mb-2">
+              Chapter I
+            </p>
+            <h2 className="text-4xl sm:text-5xl font-extrabold tracking-tight mb-5">
+              The Architect
+            </h2>
+            <p className="text-lg sm:text-xl text-muted-foreground/90 font-serif italic max-w-2xl leading-relaxed">
+              "I don't just write code; I architect systems that resolve real-world complexities and scale effortlessly into the future."
+            </p>
+          </div>
         </AnimatedElement>
 
         <div className="grid md:grid-cols-[1fr_1.5fr] gap-10 items-start">
           {/* Left stat column */}
           <AnimatedElement delay={0.2}>
             <div className="space-y-6">
-              <div className="p-6 rounded-2xl bg-card border border-border/50">
+              <div className="p-6 rounded-2xl bg-card/70 backdrop-blur-md border border-border/50">
                 <p className="text-4xl font-bold text-primary mb-1">5+</p>
                 <p className="text-sm text-muted-foreground">
                   Years of Experience
                 </p>
               </div>
-              <div className="p-6 rounded-2xl bg-card border border-border/50">
-                <p className="text-4xl font-bold text-primary mb-1">10+</p>
+              <div className="p-6 rounded-2xl bg-card/70 backdrop-blur-md border border-border/50">
+                <p className="text-4xl font-bold text-primary mb-1">6+</p>
                 <p className="text-sm text-muted-foreground">
                   Production Apps Delivered
                 </p>
               </div>
-              <div className="p-6 rounded-2xl bg-card border border-border/50">
+              <div className="p-6 rounded-2xl bg-card/70 backdrop-blur-md border border-border/50">
                 <p className="text-4xl font-bold text-primary mb-1">SaaS</p>
                 <p className="text-sm text-muted-foreground">
                   & PaaS Enterprise Systems
