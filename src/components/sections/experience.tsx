@@ -7,6 +7,7 @@ import { motion } from "framer-motion";
 import { Briefcase } from "lucide-react";
 
 interface Experience {
+  key: string
   role: string;
   company: string;
   period: string;
@@ -16,44 +17,60 @@ interface Experience {
 
 const EXPERIENCES: Experience[] = [
   {
+    key: "1",
     role: "Senior Software Developer",
-    company: "Pacific Group",
+    company: "Pacific Group of Companies",
     period: "2025 — 2026",
     achievements: [
-      "Architected and led development of a multi-tenant SaaS platform serving enterprise clients",
-      "Implemented scalable API architecture reducing response times by 40%",
-      "Mentored a team of 4 developers and established coding standards",
+      "Architected and led development of a multi-tenant PaaS platform serving enterprise clients",
+      "Developed accounts payable automation platform with OCR capabilities",
+      "Integrated QuickBooks, Xero, and Sage APIs for seamless data flow",
+      "Mentored a team of 3 developers and established coding standards",
     ],
     current: true,
   },
   {
+    key: "2",
     role: "Software Engineer",
-    company: "Techgrains",
+    company: "Techgrains Technologies",
     period: "2024 — 2025",
     achievements: [
-      "Built customer-facing analytics dashboards processing 1M+ data points",
+      "Communicated with multination client provide solutions and support",
       "Integrated Microsoft Graph API for enterprise email management solution",
       "Reduced deployment time by 60% through CI/CD pipeline optimization",
     ],
   },
   {
+    key: "3",
     role: "Software Developer",
     company: "Ace Infoways",
     period: "2023 — 2024",
     achievements: [
-      "Developed accounts payable automation platform with OCR capabilities",
-      "Integrated QuickBooks, Xero, and Sage APIs for seamless data flow",
-      "Implemented approval workflows processing 50K+ invoices monthly",
+      "Built customer-facing analytics dashboards processing 1M+ data points",
+      "Developed full-stack web applications and internal tools",
+      "Implemented unit testing and continuous integration practices,reducing bugs and improving code quality",
     ],
   },
   {
-    role: "Jr. Developer",
-    company: "Intellimedia",
+    key: "4",
+    role: "Software Developer",
+    company: "Intellimedia Networks",
     period: "2021 — 2023",
     achievements: [
       "Built responsive web applications using React and Node.js",
       "Contributed to API development and third-party service integrations",
       "Participated in agile sprints delivering features on time",
+    ],
+  },
+  {
+    key: "5",
+    role: "Software Developer Intern",
+    company: "Intellimedia Networks",
+    period: "2020 — 2021",
+    achievements: [
+      "Built and maintained web and desktop applications for Windows and macOS using React, Next.js, and Electron",
+      "Integrated REST and GraphQL APIs to support data-driven features",
+      "Developed and Deployed cross-platform desktop apps for Windows and macOS.",
     ],
   },
 ];
@@ -83,7 +100,7 @@ export function ExperienceSection() {
 
           <div className="space-y-8">
             {EXPERIENCES.map((exp, idx) => (
-              <AnimatedElement key={exp.company} delay={0.12 * (idx + 1)}>
+              <AnimatedElement key={exp.key} delay={0.12 * (idx + 1)}>
                 <motion.div
                   whileHover={{ x: 4, transition: { duration: 0.2 } }}
                   className="group relative flex gap-6"
@@ -91,11 +108,10 @@ export function ExperienceSection() {
                   {/* Timeline dot */}
                   <div className="hidden sm:flex flex-col items-center shrink-0">
                     <div
-                      className={`relative z-10 flex items-center justify-center w-[48px] h-[48px] rounded-xl border transition-colors ${
-                        exp.current
-                          ? "bg-primary/15 border-primary/40 text-primary"
-                          : "bg-card/70 backdrop-blur-md border-border/50 text-muted-foreground group-hover:border-primary/30 group-hover:text-primary"
-                      }`}
+                      className={`relative z-10 flex items-center justify-center w-[48px] h-[48px] rounded-xl border transition-colors ${exp.current
+                        ? "bg-primary/15 border-primary/40 text-primary"
+                        : "bg-card/70 backdrop-blur-md border-border/50 text-muted-foreground group-hover:border-primary/30 group-hover:text-primary"
+                        }`}
                     >
                       <Briefcase className="size-5" />
                     </div>
@@ -103,11 +119,10 @@ export function ExperienceSection() {
 
                   {/* Content card */}
                   <div
-                    className={`flex-1 p-6 rounded-2xl border transition-colors ${
-                      exp.current
-                        ? "bg-primary/5 border-primary/20"
-                        : "bg-card/70 backdrop-blur-md border-border/50 group-hover:border-primary/20"
-                    }`}
+                    className={`flex-1 p-6 rounded-2xl border transition-colors ${exp.current
+                      ? "bg-primary/5 border-primary/20"
+                      : "bg-card/70 backdrop-blur-md border-border/50 group-hover:border-primary/20"
+                      }`}
                   >
                     <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
                       <div>
