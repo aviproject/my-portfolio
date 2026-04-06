@@ -25,7 +25,7 @@ const CONTACT_LINKS = [
   {
     label: "GitHub",
     value: "github.com/avaneesh",
-    href: "https://github.com/avaneesh",
+    href: "https://github.com/aviproject?tab=repositories",
     icon: <GithubIcon className="size-5" />,
     description: "Check out my open source work",
   },

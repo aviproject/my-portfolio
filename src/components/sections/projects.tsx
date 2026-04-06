@@ -6,7 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { motion, AnimatePresence } from "framer-motion";
-import { ExternalLink, ChevronDown, ChevronUp, Layers } from "lucide-react";
+import { ExternalLink, ChevronDown, ChevronUp, Layers, Mail, BarChart3, Calculator, Newspaper, Dumbbell } from "lucide-react";
 
 interface Project {
   title: string;
@@ -14,26 +14,29 @@ interface Project {
   details: string[];
   techStack: string[];
   accent: string;
+  icon: React.ReactNode;
 }
 
 const PROJECTS: Project[] = [
   {
     title: "Accounts Payable Automation Platform",
     description:
-      "End-to-end invoice automation platform enabling enterprises to process, approve, and reconcile invoices at scale with seamless ERP integrations.",
+      "Smart Accounts Payable automation software that streamlines invoice processing, purchase orders, and vendor communications on a single platform. Enables better visibility and control over expenses while supporting multiple payment methods such as ACH, wire transfer, credit card, and checks.",
     details: [
       "OCR-based invoice processing with intelligent data extraction",
       "Multi-level approval workflows with role-based access control",
-      "Direct integrations with QuickBooks, Xero, and Sage",
+      "Support for ACH, wire transfer, credit card, and check payments",
+      "Purchase order management with vendor communication portal",
       "Built as a scalable PaaS system serving multiple tenants",
     ],
-    techStack: ["React", "Node.js", "NestJS", "GraphQL", "PostgreSQL", "OCR"],
+    techStack: ["NextJS", "Dot NET", "RestAPI", "SQL Server", "OCR"],
     accent: "from-cyan-500/10 to-blue-500/10",
+    icon: <Layers className="size-5" />,
   },
   {
     title: "Email Management Dashboard",
     description:
-      "Enterprise email management tool with a custom inbox UI, real-time sync, and deep Microsoft 365 integration for seamless communication workflows.",
+      "Built a secure dashboard that integrates with Microsoft Outlook using MSAL authentication to fetch and manage customer emails.",
     details: [
       "Microsoft Graph API integration for mail, calendar & contacts",
       "MSAL-based authentication with secure token management",
@@ -41,18 +44,21 @@ const PROJECTS: Project[] = [
       "Real-time sync and notification system",
     ],
     techStack: [
-      "Next.js",
+      "React",
+      "Dot NET",
       "TypeScript",
       "Microsoft Graph API",
       "MSAL",
       "Tailwind CSS",
+      "Azure"
     ],
     accent: "from-violet-500/10 to-purple-500/10",
+    icon: <Mail className="size-5" />,
   },
   {
     title: "Customer Analytics Tool",
     description:
-      "Data-driven analytics platform providing actionable customer behavior insights through interactive dashboards and automated reporting.",
+      "E-commerce Customer Analytics Software leverages powerful data analytics to offer actionable insights into customer behavior, preferences, and interactions across various digital touchpoints.",
     details: [
       "Customer behavior insights with cohort analysis",
       "Interactive data visualization dashboards with real-time updates",
@@ -60,16 +66,59 @@ const PROJECTS: Project[] = [
       "Integration with multiple data sources and ETL pipelines",
     ],
     techStack: [
-      "React",
-      "D3.js",
+      "NextJS",
       "Node.js",
+      "NestJS",
       "REST APIs",
-      "Hasura",
       "PostgreSQL",
     ],
     accent: "from-emerald-500/10 to-teal-500/10",
+    icon: <BarChart3 className="size-5" />,
+  },
+  {
+    title: "Income-tax Service System",
+    description:
+      "Robust and modular software solutions for tax data management, calculation, and reporting. The product can manage your tax return and tax liability as per the US taxation system.",
+    details: [
+      "Tax return filing and liability calculation engine",
+      "Support for multiple US tax forms and schedules",
+      "Modular architecture for easy extensibility",
+      "Secure data handling with audit trail and compliance reporting",
+    ],
+    techStack: ["NextJS", "Node.js", "NestJS", "PostgreSQL", "REST APIs"],
+    accent: "from-amber-500/10 to-orange-500/10",
+    icon: <Calculator className="size-5" />,
+  },
+  {
+    title: "News Distribution System",
+    description:
+      "A news distribution platform where channels have groups with different origins. Channels can grab and send news based on their requirements to the same channel or other channel groups.",
+    details: [
+      "Multi-channel and multi-origin news aggregation",
+      "Group-based content distribution with permission controls",
+      "Cross-channel sharing and content routing engine",
+      "Real-time feed updates and notification system",
+    ],
+    techStack: ["NextJS", "Node.js", "WebSockets", "MongoDB", "DynamoDB", "AWS", "REST APIs"],
+    accent: "from-rose-500/10 to-pink-500/10",
+    icon: <Newspaper className="size-5" />,
+  },
+  {
+    title: "Fitness App",
+    description:
+      "Madly Fitness helps fitness enthusiasts connect with their favorite fitness instructors, explore the world of fitness virtually, and connect with like-minded people in-person.",
+    details: [
+      "Instructor discovery and booking system",
+      "Virtual fitness class streaming and scheduling",
+      "Community features for in-person meetups and events",
+      "User profiles with progress tracking and goal setting",
+    ],
+    techStack: ["React", "Node.js", "ElectronJS", "Hasura", "GraphQL"],
+    accent: "from-lime-500/10 to-green-500/10",
+    icon: <Dumbbell className="size-5" />,
   },
 ];
+
 
 function ProjectCard({
   project,
@@ -96,7 +145,7 @@ function ProjectCard({
           {/* Header */}
           <div className="flex items-start gap-3 mb-4">
             <div className="p-2.5 rounded-xl bg-primary/10 text-primary shrink-0 mt-0.5 shadow-sm">
-              <Layers className="size-5" />
+              {project.icon}
             </div>
             <div>
               <h3 className="text-lg font-semibold leading-snug mb-1 text-foreground">
@@ -166,7 +215,7 @@ function ProjectCard({
                 )}
               </Button>
             </motion.div>
-            <motion.div variants={hoverButton} whileHover="hover" whileTap="tap" className="ml-auto">
+            {/* <motion.div variants={hoverButton} whileHover="hover" whileTap="tap" className="ml-auto">
               <Button
                 variant="ghost"
                 size="sm"
@@ -175,7 +224,7 @@ function ProjectCard({
                 <ExternalLink className="size-3.5" />
                 Demo
               </Button>
-            </motion.div>
+            </motion.div> */}
           </div>
         </div>
       </motion.div>

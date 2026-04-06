@@ -113,7 +113,7 @@ export function HeroSection() {
                     className="rounded-xl px-8 h-12 text-sm font-semibold gap-2.5 border-border hover:border-foreground/40 hover:text-foreground bg-background/50 backdrop-blur-sm transition-all"
                   >
                     <FileDown className="size-4" />
-                    Download Resume
+                    Download CV
                   </Button>
                 </a>
               </motion.div>
