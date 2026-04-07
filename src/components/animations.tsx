@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 import { useSectionInView } from "@/hooks/use-scroll";
 
 const fadeInUp: Variants = {
-  hidden: { opacity: 0, y: 15 },
+  hidden: { opacity: 0, y: 20 },
   visible: {
     opacity: 1,
     y: 0,
@@ -34,12 +34,12 @@ const hoverCard: Variants = {
 
 const hoverButton: Variants = {
   hover: {
-    scale: 1.02,
+    scale: 1.03,
     y: -2,
     transition: { duration: 0.2, ease: "easeOut" },
   },
   tap: {
-    scale: 0.98,
+    scale: 0.97,
     transition: { duration: 0.1 },
   },
 };
@@ -79,7 +79,7 @@ export function AnimatedElement({
   return (
     <motion.div
       variants={{
-        hidden: { opacity: 0, y: 15 },
+        hidden: { opacity: 0, y: 20 },
         visible: {
           opacity: 1,
           y: 0,

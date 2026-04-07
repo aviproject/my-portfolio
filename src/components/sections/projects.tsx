@@ -21,7 +21,7 @@ const PROJECTS: Project[] = [
   {
     title: "Accounts Payable Automation Platform",
     description:
-      "Smart Accounts Payable automation software that streamlines invoice processing, purchase orders, and vendor communications on a single platform. Enables better visibility and control over expenses while supporting multiple payment methods such as ACH, wire transfer, credit card, and checks.",
+      "Designed and built a PaaS-based accounts payable automation platform that drastically reduced manual invoice processing by automating OCR data extraction, approval workflows, and deep financial integrations (QuickBooks, Xero, Sage).",
     details: [
       "OCR-based invoice processing with intelligent data extraction",
       "Multi-level approval workflows with role-based access control",
@@ -36,7 +36,7 @@ const PROJECTS: Project[] = [
   {
     title: "Email Management Dashboard",
     description:
-      "Built a secure dashboard that integrates with Microsoft Outlook using MSAL authentication to fetch and manage customer emails.",
+      "Developed a secure email management dashboard integrating Microsoft Graph API and MSAL, enabling robust real-time email processing and streamlined automation workflows for critical enterprise use cases.",
     details: [
       "Microsoft Graph API integration for mail, calendar & contacts",
       "MSAL-based authentication with secure token management",
@@ -58,7 +58,7 @@ const PROJECTS: Project[] = [
   {
     title: "Customer Analytics Tool",
     description:
-      "E-commerce Customer Analytics Software leverages powerful data analytics to offer actionable insights into customer behavior, preferences, and interactions across various digital touchpoints.",
+      "Architected a high-performance customer analytics engine that processes disparate e-commerce data streams into real-time, actionable visualization dashboards, allowing marketing teams to easily optimize cohort targeting.",
     details: [
       "Customer behavior insights with cohort analysis",
       "Interactive data visualization dashboards with real-time updates",
@@ -78,7 +78,7 @@ const PROJECTS: Project[] = [
   {
     title: "Income-tax Service System",
     description:
-      "Robust and modular software solutions for tax data management, calculation, and reporting. The product can manage your tax return and tax liability as per the US taxation system.",
+      "Engineered a modular, highly secure taxation infrastructure capable of automating complex US tax liability calculations and reporting, ensuring strict audit compliance and reducing manual filing errors.",
     details: [
       "Tax return filing and liability calculation engine",
       "Support for multiple US tax forms and schedules",
@@ -92,7 +92,7 @@ const PROJECTS: Project[] = [
   {
     title: "News Distribution System",
     description:
-      "A news distribution platform where channels have groups with different origins. Channels can grab and send news based on their requirements to the same channel or other channel groups.",
+      "Designed a globally distributed, real-time news propagation platform leveraging WebSockets and DynamoDB to intelligently route sub-second content updates across multi-origin channel networks.",
     details: [
       "Multi-channel and multi-origin news aggregation",
       "Group-based content distribution with permission controls",
@@ -106,7 +106,7 @@ const PROJECTS: Project[] = [
   {
     title: "Fitness App",
     description:
-      "Madly Fitness helps fitness enthusiasts connect with their favorite fitness instructors, explore the world of fitness virtually, and connect with like-minded people in-person.",
+      "Built a fully integrated community fitness platform that successfully bridged virtual and physical engagement through real-time streaming, instructor scheduling, and robust localized meetups, heavily driving user retention.",
     details: [
       "Instructor discovery and booking system",
       "Virtual fitness class streaming and scheduling",
@@ -130,28 +130,32 @@ function ProjectCard({
   const [expanded, setExpanded] = useState(false);
 
   return (
-    <AnimatedElement delay={0.15 * (index + 1)}>
+    <>
       <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: "-50px" }}
+        transition={{ duration: 0.3, delay: index * 0.1 }}
         variants={hoverCard}
         whileHover="hover"
-        className="group relative rounded-2xl bg-card/70 backdrop-blur-md border border-border/70 hover:border-primary/40 overflow-hidden transition-colors h-full flex flex-col"
+        className="group relative rounded-2xl bg-card dark:bg-gradient-to-b dark:from-gray-900 dark:to-black backdrop-blur-md border border-border/50 dark:border-gray-800 hover:border-blue-500/40 hover:-translate-y-1 hover:shadow-xl hover:shadow-blue-500/10 overflow-hidden transition-all duration-300 h-full flex flex-col"
       >
         {/* Top gradient accent bar */}
         <div
           className={`h-1.5 w-full bg-gradient-to-r ${project.accent}`}
         />
 
-        <div className="p-6 flex-1 flex flex-col bg-gradient-to-b from-card to-secondary/10">
+        <div className="p-6 flex-1 flex flex-col">
           {/* Header */}
           <div className="flex items-start gap-3 mb-4">
-            <div className="p-2.5 rounded-xl bg-primary/10 text-primary shrink-0 mt-0.5 shadow-sm">
+            <div className="p-2.5 rounded-xl bg-primary/10 text-primary shrink-0 mt-0.5 shadow-sm group-hover:scale-110 transition-transform duration-300">
               {project.icon}
             </div>
             <div>
-              <h3 className="text-lg font-semibold leading-snug mb-1 text-foreground">
+              <h3 className="text-xl font-bold tracking-tight leading-snug mb-1.5 text-foreground dark:text-white">
                 {project.title}
               </h3>
-              <p className="text-sm text-muted-foreground leading-relaxed">
+              <p className={`text-sm text-muted-foreground dark:text-gray-400 leading-relaxed ${expanded ? "" : "line-clamp-2"}`}>
                 {project.description}
               </p>
             </div>
@@ -228,29 +232,29 @@ function ProjectCard({
           </div>
         </div>
       </motion.div>
-    </AnimatedElement>
+    </>
   );
 }
 
 export function ProjectsSection() {
   return (
     <SectionWrapper id="projects">
-      <div className="mx-auto max-w-6xl px-6">
+      <div className="mx-auto max-w-5xl px-6">
         <AnimatedElement>
           <div className="flex flex-col items-start relative pl-6 border-l-2 border-primary/20 hover:border-primary transition-colors duration-500 mb-12">
-            <p className="text-sm font-semibold uppercase tracking-widest text-primary mb-2">
+            <p className="text-xs font-semibold uppercase tracking-widest text-blue-400/70 mb-2">
               Chapter III
             </p>
-            <h2 className="text-4xl sm:text-5xl font-extrabold tracking-tight mb-5">
+            <h2 className="text-5xl sm:text-6xl font-extrabold tracking-tight mb-5 bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">
               The Craft
             </h2>
-            <p className="text-lg sm:text-xl text-muted-foreground/90 font-serif italic max-w-2xl leading-relaxed">
+            <p className="text-lg sm:text-xl text-muted-foreground dark:text-gray-300 font-serif border-l-2 border-blue-500 pl-5 italic max-w-2xl leading-relaxed py-1">
               "Theory is empty until applied. These are the systems, solutions, and platforms I've engineered to impact the real world."
             </p>
           </div>
         </AnimatedElement>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {PROJECTS.map((project, idx) => (
             <ProjectCard key={project.title} project={project} index={idx} />
           ))}

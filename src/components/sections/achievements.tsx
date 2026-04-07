@@ -16,28 +16,28 @@ const ACHIEVEMENTS: Achievement[] = [
   {
     title: "IBM Python Certification",
     description:
-      "Earned professional certification from IBM demonstrating expertise in Python programming, data analysis, and application development.",
-    icon: <Award className="size-6" />,
+      "Earned IBM certification demonstrating proficiency in Python, data analysis, and building production-ready applications.",
+    icon: <Award className="size-7" />,
     certificateUrl: "https://courses.cognitiveclass.ai/certificates/67e0eeaa23d74121962bd9b8de9773e9",
   },
   {
     title: "Hacktoberfest Participant",
     description:
-      "Active contributor to open-source projects during Hacktoberfest, demonstrating commitment to the developer community and collaborative development.",
-    icon: <Trophy className="size-6" />,
+      "Contributed to open-source projects during Hacktoberfest, collaborating with developers and improving real-world codebases.",
+    icon: <Trophy className="size-7" />,
   },
 ];
 
 export function AchievementsSection() {
   return (
     <SectionWrapper id="achievements">
-      <div className="mx-auto max-w-4xl px-6">
+      <div className="mx-auto max-w-5xl px-6">
         <AnimatedElement>
           <div className="flex flex-col items-start relative pl-6 border-l-2 border-primary/20 hover:border-primary transition-colors duration-500 mb-12">
-            <p className="text-sm font-semibold uppercase tracking-widest text-primary mb-2">
+            <p className="text-xs font-semibold uppercase tracking-widest text-blue-400/70 mb-2">
               Interlude
             </p>
-            <h2 className="text-4xl sm:text-5xl font-extrabold tracking-tight mb-5">
+            <h2 className="text-5xl sm:text-6xl font-extrabold tracking-tight mb-5 bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">
               Accolades
             </h2>
           </div>
@@ -45,14 +45,18 @@ export function AchievementsSection() {
 
         <div className="grid sm:grid-cols-2 gap-6">
           {ACHIEVEMENTS.map((achievement, idx) => (
-            <AnimatedElement key={achievement.title} delay={0.15 * (idx + 1)}>
               <motion.div
+                key={achievement.title}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-50px" }}
+                transition={{ duration: 0.3, delay: idx * 0.1 }}
                 variants={hoverCard}
                 whileHover="hover"
-                className="group p-6 rounded-2xl bg-card/70 backdrop-blur-md border border-border/70 hover:border-primary/40 transition-colors h-full shadow-sm"
+                className="group relative p-6 rounded-2xl bg-card dark:bg-gradient-to-b dark:from-gray-900 dark:to-black backdrop-blur-md border border-border/50 dark:border-gray-800 hover:border-blue-500/40 hover:-translate-y-1 hover:shadow-xl hover:shadow-blue-500/10 overflow-hidden transition-all duration-300 h-full flex flex-col"
               >
                 <div className="flex items-start gap-4">
-                  <div className="p-3 rounded-xl bg-primary/10 text-primary group-hover:bg-primary/15 transition-colors shrink-0">
+                  <div className="p-2.5 rounded-lg bg-blue-500/10 border border-blue-500/30 text-blue-400 group-hover:bg-blue-500/20 group-hover:scale-110 transition-all duration-300 shrink-0 shadow-md">
                     {achievement.icon}
                   </div>
                   <div>
@@ -76,7 +80,6 @@ export function AchievementsSection() {
                   </div>
                 </div>
               </motion.div>
-            </AnimatedElement>
           ))}
         </div>
       </div>

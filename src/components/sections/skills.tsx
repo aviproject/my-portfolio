@@ -186,32 +186,58 @@ const BRAND_COLORS: Record<string, string> = {
 
 /* ── Data ─────────────────────────────────────────────────────────── */
 
+interface Skill {
+  name: string;
+  subtext: string;
+}
+
 interface SkillCategory {
   title: string;
   icon: React.ReactNode;
-  skills: string[];
+  skills: Skill[];
 }
 
 const SKILL_CATEGORIES: SkillCategory[] = [
   {
     title: "Frontend",
     icon: <Code className="size-5" />,
-    skills: ["React.js", "Next.js", "TypeScript", "Tailwind CSS"],
+    skills: [
+      { name: "React.js", subtext: "Built scalable SaaS frontends" },
+      { name: "Next.js", subtext: "Server-rendered dashboards" },
+      { name: "TypeScript", subtext: "Type-safe architectures" },
+      { name: "Tailwind CSS", subtext: "Rapid UI prototyping" },
+    ],
   },
   {
     title: "Backend",
     icon: <Server className="size-5" />,
-    skills: ["Node.js", "NestJS", "REST APIs", "GraphQL"],
+    skills: [
+      { name: "Node.js", subtext: "High-performance microservices" },
+      { name: "NestJS", subtext: "Enterprise API architecture" },
+      { name: "REST APIs", subtext: "System-to-system integrations" },
+      { name: "GraphQL", subtext: "Optimized data fetching" },
+    ],
   },
   {
     title: "Integrations",
     icon: <Link2 className="size-5" />,
-    skills: ["Microsoft Graph API", "MSAL", "ERP APIs", "Hasura"],
+    skills: [
+      { name: "Microsoft Graph API", subtext: "Deep Office 365 syncing" },
+      { name: "MSAL", subtext: "Enterprise authentication flows" },
+      { name: "ERP APIs", subtext: "Core business integrations" },
+      { name: "Hasura", subtext: "Real-time GraphQL engines" },
+    ],
   },
   {
     title: "Tools & DevOps",
     icon: <Wrench className="size-5" />,
-    skills: ["Git", "Vercel", "Jest", "Cypress", "CI/CD"],
+    skills: [
+      { name: "Git", subtext: "Version control & workflows" },
+      { name: "Vercel", subtext: "Edge deployments & CI" },
+      { name: "Jest", subtext: "Robust unit testing" },
+      { name: "Cypress", subtext: "End-to-end user flows" },
+      { name: "CI/CD", subtext: "Automated pipelines" },
+    ],
   },
 ];
 
@@ -220,53 +246,61 @@ const SKILL_CATEGORIES: SkillCategory[] = [
 export function SkillsSection() {
   return (
     <SectionWrapper id="skills">
-      <div className="mx-auto max-w-6xl px-6">
+      <div className="mx-auto max-w-5xl px-6">
         <AnimatedElement>
           <div className="flex flex-col items-start relative pl-6 border-l-2 border-primary/20 hover:border-primary transition-colors duration-500 mb-12">
-            <p className="text-sm font-semibold uppercase tracking-widest text-primary mb-2">
+            <p className="text-xs font-semibold uppercase tracking-widest text-blue-400/70 mb-2">
               Chapter II
             </p>
-            <h2 className="text-4xl sm:text-5xl font-extrabold tracking-tight mb-5">
+            <h2 className="text-5xl sm:text-6xl font-extrabold tracking-tight mb-5 bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">
               The Arsenal
             </h2>
-            <p className="text-lg sm:text-xl text-muted-foreground/90 font-serif italic max-w-2xl leading-relaxed">
+            <p className="text-lg sm:text-xl text-muted-foreground dark:text-gray-300 font-serif border-l-2 border-blue-500 pl-5 italic max-w-2xl leading-relaxed py-1">
               "Mastering tools is merely the precursor to mastering the craft. Here are the core technologies I wield daily."
             </p>
           </div>
         </AnimatedElement>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {SKILL_CATEGORIES.map((category, idx) => (
-            <AnimatedElement key={category.title} delay={0.1 * (idx + 1)}>
-              <motion.div
-                variants={hoverCard}
-                whileHover="hover"
-                className="group p-6 rounded-2xl bg-card/70 backdrop-blur-md border border-border/70 hover:border-primary/40 transition-colors h-full shadow-sm"
-              >
+            <motion.div
+              key={category.title}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{ duration: 0.3, delay: idx * 0.1 }}
+              variants={hoverCard}
+              whileHover="hover"
+              className="group p-6 rounded-2xl bg-card dark:bg-gradient-to-b dark:from-gray-900 dark:to-black backdrop-blur-md border border-border/50 dark:border-gray-800 hover:border-blue-500/40 hover:shadow-xl hover:shadow-blue-500/10 transition-all duration-300 h-full"
+            >
                 <div className="flex items-center gap-3 mb-5">
                   <div className="p-2.5 rounded-xl bg-primary/10 text-primary group-hover:bg-primary/15 transition-colors">
                     {category.icon}
                   </div>
-                  <h3 className="text-base font-semibold">{category.title}</h3>
+                  <h3 className="text-lg font-bold">{category.title}</h3>
                 </div>
 
-                <div className="space-y-2">
+                <div className="space-y-3">
                   {category.skills.map((skill) => (
                     <div
-                      key={skill}
-                      className="flex items-center gap-2.5 px-3 py-2 rounded-lg bg-secondary/50 hover:bg-secondary/80 transition-colors group/skill cursor-default"
+                      key={skill.name}
+                      className="flex items-center gap-3 px-3 py-2 rounded-lg bg-muted/50 dark:bg-gray-800/50 hover:bg-muted dark:hover:bg-gray-700/60 border border-transparent dark:hover:border-gray-600 transition-all duration-300 group/skill cursor-default"
                     >
-                      <span className={`${BRAND_COLORS[skill] || "text-primary"} hover:scale-110 transition-transform shrink-0`}>
-                        {SKILL_ICONS[skill]}
+                      <span className={`${BRAND_COLORS[skill.name] || "text-blue-400"} drop-shadow-md hover:scale-110 transition-transform shrink-0`}>
+                        {SKILL_ICONS[skill.name]}
                       </span>
-                      <span className="text-sm font-semibold text-foreground/80 group-hover/skill:text-foreground transition-colors">
-                        {skill}
-                      </span>
+                      <div className="flex flex-col">
+                        <span className="text-sm font-bold text-foreground/90 group-hover/skill:text-foreground transition-colors leading-tight">
+                          {skill.name}
+                        </span>
+                        <span className="text-[11px] text-muted-foreground group-hover/skill:text-foreground dark:group-hover/skill:text-gray-400 transition-colors mt-0.5 leading-snug">
+                          {skill.subtext}
+                        </span>
+                      </div>
                     </div>
                   ))}
                 </div>
               </motion.div>
-            </AnimatedElement>
           ))}
         </div>
       </div>

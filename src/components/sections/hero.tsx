@@ -33,8 +33,8 @@ export function HeroSection() {
         />
       </div>
 
-      <div className="relative z-10 max-w-6xl w-full mx-auto px-6">
-        <div className="grid lg:grid-cols-[1fr_auto] gap-12 lg:gap-16 items-center">
+      <div className="relative z-10 max-w-5xl w-full mx-auto px-6">
+        <div className="grid lg:grid-cols-[1.2fr_1fr] gap-12 lg:gap-12 items-center">
           {/* Left — Text content */}
           <div className="text-center lg:text-left order-2 lg:order-1">
             {/* Status badge */}
@@ -56,7 +56,7 @@ export function HeroSection() {
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{
-                duration: 0.4,
+                duration: 0.3,
                 delay: 0.2,
                 ease: [0.22, 1, 0.36, 1],
               }}
@@ -71,8 +71,8 @@ export function HeroSection() {
             <motion.p
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, delay: 0.3 }}
-              className="text-sm sm:text-base font-semibold text-muted-foreground mb-6 tracking-[0.2em] uppercase"
+              transition={{ duration: 0.3, delay: 0.3 }}
+              className="text-base sm:text-lg font-semibold text-muted-foreground mb-6 tracking-[0.25em] uppercase"
             >
               Senior Software Developer
             </motion.p>
@@ -81,24 +81,27 @@ export function HeroSection() {
             <motion.p
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, delay: 0.4 }}
-              className="text-base sm:text-lg text-muted-foreground/80 max-w-xl mx-auto lg:mx-0 mb-10 leading-relaxed font-light"
+              transition={{ duration: 0.3, delay: 0.4 }}
+              className="text-base sm:text-lg text-muted-foreground max-w-xl mx-auto lg:mx-0 mb-10 leading-relaxed font-light"
             >
-              Building scalable SaaS platforms, automation systems, and
-              high-performance web applications.
+              I build scalable SaaS systems, automation platforms, and complex
+              API integrations for real-world business applications.
             </motion.p>
 
             {/* CTAs */}
             <motion.div
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, delay: 0.5 }}
+              transition={{ duration: 0.3, delay: 0.5 }}
               className="flex flex-col sm:flex-row items-center lg:items-start justify-center lg:justify-start gap-4"
             >
               <motion.div variants={hoverButton} whileHover="hover" whileTap="tap">
                 <Button
                   size="lg"
-                  className="bg-foreground hover:bg-foreground/90 text-background rounded-xl px-8 h-12 text-sm font-semibold gap-2.5 shadow-md transition-all"
+                  className="rounded-xl px-8 h-12 text-sm font-semibold gap-2.5 text-white shadow-lg hover:shadow-xl hover:shadow-blue-500/25 transition-all duration-300"
+                  style={{
+                    background: "linear-gradient(135deg, #3b82f6 0%, #6366f1 100%)",
+                  }}
                   onClick={scrollToProjects}
                 >
                   View Projects
@@ -110,7 +113,7 @@ export function HeroSection() {
                   <Button
                     variant="outline"
                     size="lg"
-                    className="rounded-xl px-8 h-12 text-sm font-semibold gap-2.5 border-border hover:border-foreground/40 hover:text-foreground bg-background/50 backdrop-blur-sm transition-all"
+                    className="rounded-xl px-8 h-12 text-sm font-semibold gap-2.5 border-border/60 text-muted-foreground hover:border-foreground/50 hover:text-foreground hover:bg-foreground/5 backdrop-blur-sm shadow-sm hover:shadow-md transition-all duration-300"
                   >
                     <FileDown className="size-4" />
                     Download CV
@@ -125,18 +128,44 @@ export function HeroSection() {
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{
-              duration: 0.5,
+              duration: 0.4,
               delay: 0.3,
               ease: [0.22, 1, 0.36, 1],
             }}
             className="order-1 lg:order-2 flex justify-center"
           >
-            <div className="relative">
-              {/* Clean structured outline */}
-              <div className="absolute -inset-2 rounded-full border border-border shadow-sm hidden sm:block" />
+            {/* Subtle continuous float */}
+            <motion.div
+              animate={{ y: [-6, 6, -6] }}
+              transition={{
+                repeat: Infinity,
+                duration: 5,
+                ease: "easeInOut",
+              }}
+            >
+              <motion.div
+                className="relative group cursor-pointer"
+                whileHover={{ scale: 1.04 }}
+                transition={{ type: "spring", stiffness: 300, damping: 20 }}
+              >
+                {/* Decorative concentric rings — adds visual weight */}
+                <div className="absolute -inset-10 rounded-full border border-border/10 hidden lg:block" />
+                <div className="absolute -inset-20 rounded-full border border-border/5 hidden lg:block" />
 
-              {/* Image container */}
-              <div className="relative w-56 h-56 sm:w-64 sm:h-64 lg:w-72 lg:h-72 rounded-full overflow-hidden border border-border shadow-lg">
+                {/* Animated gradient glow ring */}
+                <div
+                  className="absolute -inset-[3px] rounded-full opacity-75 group-hover:opacity-100 blur-[2px] group-hover:blur-[6px] transition-all duration-500"
+                  style={{
+                    background:
+                      "conic-gradient(from 0deg, #3b82f6, #8b5cf6, #6366f1, #3b82f6)",
+                  }}
+                />
+
+                {/* Subtle ambient glow behind image */}
+                <div className="absolute -inset-4 rounded-full bg-blue-500/10 blur-2xl group-hover:bg-purple-500/15 transition-colors duration-700" />
+
+                {/* Image container */}
+                <div className="relative w-56 h-56 sm:w-64 sm:h-64 lg:w-80 lg:h-80 rounded-full overflow-hidden border-2 border-background shadow-lg group-hover:shadow-2xl group-hover:shadow-blue-500/20 transition-shadow duration-500">
                 <Image
                   src="/profile.png"
                   alt="Avaneesh Prajapati"
@@ -145,8 +174,9 @@ export function HeroSection() {
                   priority
                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                 />
-              </div>
-            </div>
+                </div>
+              </motion.div>
+            </motion.div>
           </motion.div>
         </div>
       </div>

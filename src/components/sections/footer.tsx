@@ -9,7 +9,7 @@ export function Footer() {
 
   return (
     <footer className="pb-8 pt-4">
-      <div className="mx-auto max-w-6xl px-6">
+      <div className="mx-auto max-w-5xl px-6">
         <Separator className="mb-8 bg-border/30" />
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-sm text-muted-foreground">
@@ -17,7 +17,7 @@ export function Footer() {
           </p>
           <div className="flex items-center gap-4">
             <a
-              href="https://github.com/avaneesh"
+              href="https://github.com/aviproject"
               target="_blank"
               rel="noopener noreferrer"
               className="text-muted-foreground hover:text-primary transition-colors"
